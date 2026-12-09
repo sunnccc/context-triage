@@ -1,0 +1,30 @@
+import { makeResolver } from '@forge/resolver';
+import api, { route } from '@forge/api';
+import { triageIssue } from '../lib/triage.js';
+
+async function getTriage({ context }) {
+  const issueKey = context?.extension?.issue?.key;
+  if (!issueKey) throw new Error('No issue key in panel context.');
+
+  const fields = [
+    'summary', 'description', 'status', 'priority', 'assignee',
+    'duedate', 'labels', 'issuelinks', 'updated', 'created',
+  ].join(',');
+
+  const issueRes = await api.asUser().requestJira(
+    route`/rest/api/3/issue/${issueKey}?fields=${fields}`,
+  );
+  if (!issueRes.ok) {
+    throw new Error(`Jira issue request failed: ${issueRes.status}`);
+  }
+  const issue = await issueRes.json();
+
+  const commentRes = await api.asUser().requestJira(
+    route`/rest/api/3/issue/${issueKey}/comment?maxResults=50&orderBy=created`,
+  );
+  const comments = commentRes.ok ? (await commentRes.json()).comments ?? [] : [];
+
+  return triageIssue(issue, comments);
+}
+
+export const handler = makeResolver({ getTriage });
