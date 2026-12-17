@@ -1,0 +1,74 @@
+# Manual-only Forge deploy. DO NOT RUN until the entrant has approved the
+# Atlassian Developer Terms / Codegeist rules indemnify clauses and has
+# stored FORGE_EMAIL + FORGE_API_TOKEN as repository secrets herself.
+# Secrets are referenced by name only; values never appear in this file.
+name: Forge deploy (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      register_first:
+        description: "Register the app first (only when manifest app.id is still a placeholder)"
+        type: boolean
+        default: false
+      site:
+        description: "Jira site to install on, e.g. example.atlassian.net (blank = demo site)"
+        type: string
+        default: ""
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies and run tests
+        run: |
+          npm ci
+          npm run check
+      - name: Install Forge CLI (pinned major)
+        run: npm install --global @forge/cli@16
+      - name: Configure Forge CLI
+        run: forge settings set usage-analytics false
+      # forge register accepts the Atlassian Developer Terms; the manual
+      # dispatch of this workflow with register_first=true is the record
+      # that the entrant approved those terms for this project.
+      - name: Register app (first run only)
+        if: inputs.register_first
+        env:
+          FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+          FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+        run: forge register "Context Triage" --personal --non-interactive --accept-terms
+      - name: Upload registered manifest (contains the real app.id)
+        if: inputs.register_first
+        uses: actions/upload-artifact@v4
+        with:
+          name: registered-manifest
+          path: manifest.yml
+      - name: Lint
+        env:
+          FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+          FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+        run: forge lint --non-interactive
+      - name: Deploy to production
+        env:
+          FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+          FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+        run: forge deploy --environment production --non-interactive
+      - name: Install to demo site
+        if: inputs.site == ''
+        env:
+          FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+          FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+        run: forge install --demo-site --product Jira --environment production --non-interactive --confirm-scopes
+      - name: Install to named site
+        if: inputs.site != ''
+        env:
+          FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+          FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+          SITE: ${{ inputs.site }}
+        run: forge install --site "$SITE" --product Jira --environment production --non-interactive --confirm-scopes
+      # After this succeeds: Developer Console -> Distribution -> Sharing
+      # (Jira) -> copy the installation link for the Devpost submission.

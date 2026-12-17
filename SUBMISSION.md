@@ -22,8 +22,10 @@ action items extracted from comments, and one clear next best action.
 
 Signals include: unassigned owner (weighted by priority), thin or missing
 description, missing acceptance criteria, open "is blocked by" links,
-staleness, overdue/due-soon dates, and unanswered questions in the latest
-comment.
+staleness, overdue/due-soon dates, subtasks none of which has completed on
+a stale issue, and unanswered questions in the latest comment. Each gap
+shows its point deduction, and a coverage checklist shows which context
+is present, not only what is missing.
 
 ## How we built it
 
@@ -68,3 +70,31 @@ open linked issue ("At risk", blocker named). Add a comment containing
 AI assistance was used to draft code and documentation during the
 hackathon; the entrant reviewed and tested the result. The submitted app
 itself calls no AI/LLM service at runtime.
+
+## Tagline
+
+Know whether an issue is actually ready to move — readiness score,
+context gaps, and one next best action, right inside Jira.
+
+## How the project meets the main technology requirement
+
+Context Triage is built entirely on Atlassian Forge: a `jira:issuePanel`
+UI Kit module (`@forge/react`) with a hosted resolver function
+(`@forge/resolver`) that reads the issue, linked issues, subtasks, and
+comments via the Jira REST API (`@forge/api`, as the viewing user,
+`read:jira-work` scope only). It integrates with Jira, in the Apps for
+Software Teams category. No external service or LLM is called at runtime.
+
+## Judging-criteria notes (internal, do not paste verbatim)
+
+- Technological implementation: real Forge panel + resolver over live
+  issue/link/subtask/comment data; deterministic scoring module with
+  11 unit tests; comment pagination keeps the latest 50 comments.
+- Design: score + verdict lozenge, next-best-action first, gaps with
+  point deductions, coverage checklist (present vs missing context).
+- Potential impact: standup/planning triage — every team has stale,
+  unassigned, blocked issues whose context nobody re-reads.
+- Innovation: explainable readiness scoring from existing context,
+  deliberately no LLM — trustworthy because every deduction is named.
+- Presentation: <5 min public video, at-risk vs ready contrast, live
+  comment edit proving it reacts to real context.

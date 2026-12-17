@@ -60,8 +60,21 @@ const App = () => {
               <Lozenge appearance={signal.severity === 'high' ? 'removed' : 'moved'}>
                 {signal.severity}
               </Lozenge>
-              <Text>{signal.message}</Text>
+              <Text>
+                {signal.message} (−{signal.points})
+              </Text>
             </Inline>
+          ))}
+        </Stack>
+      )}
+
+      {data.coverage?.length > 0 && (
+        <Stack space="space.100">
+          <Heading as="h4">Context coverage</Heading>
+          {data.coverage.map((item) => (
+            <Text key={item.label}>
+              {item.ok ? '✓' : '✗'} {item.label}
+            </Text>
           ))}
         </Stack>
       )}

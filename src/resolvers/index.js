@@ -8,7 +8,7 @@ async function getTriage({ context }) {
 
   const fields = [
     'summary', 'description', 'status', 'priority', 'assignee',
-    'duedate', 'labels', 'issuelinks', 'updated', 'created',
+    'duedate', 'labels', 'issuelinks', 'subtasks', 'updated', 'created',
   ].join(',');
 
   const issueRes = await api.asUser().requestJira(
@@ -19,10 +19,15 @@ async function getTriage({ context }) {
   }
   const issue = await issueRes.json();
 
+  // Newest first so the 50-comment cap keeps the latest discussion (the
+  // unanswered-question signal depends on the truly latest comment),
+  // then restore chronological order for action-item extraction.
   const commentRes = await api.asUser().requestJira(
-    route`/rest/api/3/issue/${issueKey}/comment?maxResults=50&orderBy=created`,
+    route`/rest/api/3/issue/${issueKey}/comment?maxResults=50&orderBy=-created`,
   );
-  const comments = commentRes.ok ? (await commentRes.json()).comments ?? [] : [];
+  const comments = commentRes.ok
+    ? [...((await commentRes.json()).comments ?? [])].reverse()
+    : [];
 
   return triageIssue(issue, comments);
 }

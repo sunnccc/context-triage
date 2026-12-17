@@ -34,3 +34,41 @@ the gap. No LLM, no external calls, data never leaves Atlassian."
 "Context Triage: build with context, ship with confidence — starting with
 knowing whether an issue is actually ready to move."
 Show installation-link testing instructions slide/text briefly.
+
+## Full voiceover (approx. 430 words ≈ 3 minutes at a calm pace)
+
+"This issue looks fine in the backlog. But nobody owns it, the description
+is two words, there are no acceptance criteria, and it is blocked by
+another open issue. All of that context is already in Jira — nobody
+re-reads it before standup. Context Triage does.
+
+[Issue A] Open the issue, click Context Triage. Readiness: near zero.
+Verdict: At risk. Every deduction names the exact gap and its points —
+unassigned, thin description, no acceptance criteria, blocked by this
+open issue, overdue, highest priority with no owner, and the latest
+comment is a question nobody answered. The coverage checklist shows what
+is missing at a glance, and the panel gives one next best action instead
+of a wall of warnings.
+
+[Issue B] Same panel, different story. This issue has an owner, a real
+description, and acceptance criteria. Score: one hundred. Ready to ship,
+every coverage check green. The contrast is the point — the score is
+earned, and you can see exactly why.
+
+[Live edit] Context changes while you watch. Add a comment — TODO: add
+export tests before Friday — reopen the panel, and the action item is
+extracted with its author. Ask a question nobody answers, and the
+open-question signal appears immediately. This is live issue context,
+not a hardcoded demo.
+
+[How it works] Context Triage is a Forge issue panel with a hosted
+resolver. It reads the issue, its links, subtasks, and comments through
+the Jira REST API as the viewing user, with a single read-only scope.
+Scoring is deterministic and explainable — every point deducted names
+the gap, so teams fix the context instead of arguing with a number.
+No LLM is called, no external service is contacted, and issue data never
+leaves Atlassian.
+
+Context Triage: build with context, ship with confidence — starting with
+knowing whether an issue is actually ready to move. Installation and
+testing instructions are in the submission."
