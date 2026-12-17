@@ -3,3 +3,6 @@ node_modules/
 *.log
 .tools/
 .forgehome/
+SECURE_LOGIN_STEPS.md
+RULES_AND_DEPLOY_*.md
+DEPLOYMENT_ROUTES_*.md
