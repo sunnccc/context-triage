@@ -21,6 +21,4 @@ app:
     name: nodejs24.x
     memoryMB: 256
     architecture: arm64
-  # Replaced by `forge register` / `forge create` under the entrant's Atlassian account.
-  # Do not invent an app id.
-  id: '<your app id>'
+  id: ari:cloud:ecosystem::app/600d4fdc-cbcc-4e9f-8c1c-bf21e89173a8
