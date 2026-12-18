@@ -65,6 +65,12 @@ jobs:
           FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
           FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
         run: forge deploy --environment production --non-interactive
+      - name: Provision demo site (demo install only)
+        if: inputs.site == ''
+        env:
+          FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+          FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+        run: forge site provision --non-interactive || true
       - name: Install to demo site
         if: inputs.site == ''
         env:
