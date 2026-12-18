@@ -35,6 +35,14 @@ jobs:
       # forge register accepts the Atlassian Developer Terms; the manual
       # dispatch of this workflow with register_first=true is the record
       # that the entrant approved those terms for this project.
+      - name: Ensure Developer Space exists (first run only)
+        if: inputs.register_first
+        env:
+          FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+          FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+        run: |
+          forge developer-spaces list --non-interactive || true
+          forge developer-spaces create "Context Triage" --non-interactive --json || true
       - name: Register app (first run only)
         if: inputs.register_first
         env:
