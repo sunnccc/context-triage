@@ -1,6 +1,6 @@
 # Manual-only Forge deploy. DO NOT RUN until the entrant has approved the
 # Atlassian Developer Terms / Codegeist rules indemnify clauses and has
-# stored FORGE_EMAIL + FORGE_API_TOKEN as repository secrets herself.
+# stored FORGE_EMAIL + FORGE_API_TOKEN as repository secrets.
 # Secrets are referenced by name only; values never appear in this file.
 name: Forge deploy (manual)
 

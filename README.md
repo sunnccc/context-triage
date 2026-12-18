@@ -38,10 +38,23 @@ Requires Node.js 22.23.4+ or 24.22.1+ (Forge CLI requirement).
 
 ```bash
 npm install
-npm run check   # syntax-check backend files + run unit tests
+npm run check   # syntax-check backend files + run unit tests (11 tests)
+npm run demo    # quantified demo of the exact scoring logic the panel runs
 ```
 
-## Deploying (requires Joy's Atlassian account)
+Measured demo output (`npm run demo`, fixed clock):
+
+| Scenario | Score | Verdict | Coverage |
+| --- | --- | --- | --- |
+| Unassigned, blocked, overdue, thin description, open question | 0/100 | At risk | 1/7 |
+| Owner + detailed description + acceptance criteria | 100/100 | Ready to ship | 7/7 |
+| Same ready issue + TODO comment + open question | 90/100 | Ready to ship | 6/7 |
+
+The TODO comment is extracted as an action item with its author, and the
+open question costs exactly 10 points. Scoring 1,000 issues takes about
+20 ms locally — deterministic, synchronous, no external calls.
+
+## Deploying (requires the entrant's Atlassian account)
 
 These steps need an Atlassian account and API token owned by the entrant;
 they cannot be done anonymously:

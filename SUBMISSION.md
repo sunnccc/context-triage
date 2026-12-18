@@ -38,6 +38,13 @@ is present, not only what is missing.
   exact gap, so teams can fix the context instead of arguing with a score.
 - No LLM and no external service is called; issue data never leaves
   Atlassian, and the app cannot incur Forge LLM charges.
+- Quantified check (`npm run demo` in the repo, same logic the panel
+  runs): an unassigned, blocked, overdue issue with a thin description,
+  no acceptance criteria and an open question scores 0/100 (deductions
+  floor at zero) "At risk" (1/7 coverage); a ready issue scores 100/100
+  (7/7); adding a TODO comment plus an open question extracts the action
+  item and drops it to exactly 90/100. 11 unit tests pass; scoring
+  1,000 issues takes about 20 ms.
 
 ## Challenges
 
@@ -84,17 +91,3 @@ UI Kit module (`@forge/react`) with a hosted resolver function
 comments via the Jira REST API (`@forge/api`, as the viewing user,
 `read:jira-work` scope only). It integrates with Jira, in the Apps for
 Software Teams category. No external service or LLM is called at runtime.
-
-## Judging-criteria notes (internal, do not paste verbatim)
-
-- Technological implementation: real Forge panel + resolver over live
-  issue/link/subtask/comment data; deterministic scoring module with
-  11 unit tests; comment pagination keeps the latest 50 comments.
-- Design: score + verdict lozenge, next-best-action first, gaps with
-  point deductions, coverage checklist (present vs missing context).
-- Potential impact: standup/planning triage — every team has stale,
-  unassigned, blocked issues whose context nobody re-reads.
-- Innovation: explainable readiness scoring from existing context,
-  deliberately no LLM — trustworthy because every deduction is named.
-- Presentation: <5 min public video, at-risk vs ready contrast, live
-  comment edit proving it reacts to real context.
