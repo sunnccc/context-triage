@@ -48,7 +48,7 @@ jobs:
         env:
           FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
           FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
-        run: forge register "Context Triage" --personal --non-interactive --accept-terms
+        run: forge register "Context Triage" --developer-space-id e4b3dd29-4dd5-445d-b64c-2ac5e742dade --non-interactive --accept-terms
       - name: Upload registered manifest (contains the real app.id)
         if: inputs.register_first
         uses: actions/upload-artifact@v4
