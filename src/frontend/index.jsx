@@ -1,13 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import ForgeReconciler, {
-  Heading,
-  Inline,
-  Lozenge,
-  SectionMessage,
-  Spinner,
-  Stack,
-  Text,
-} from '@forge/react';
+import ForgeReconciler, { Lozenge, Stack, Text } from '@forge/react';
 import { invoke } from '@forge/bridge';
 
 const verdictAppearance = {
@@ -22,55 +14,50 @@ const App = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    invoke('getTriage').then(setData).catch((e) => setError(e.message));
+    invoke('getTriage')
+      .then(setData)
+      .catch((e) => setError(e.message ?? String(e)));
   }, []);
 
   if (error) {
     return (
-      <SectionMessage appearance="error" title="Context Triage could not load">
+      <Stack space="space.100">
+        <Text>Context Triage could not load.</Text>
         <Text>{error}</Text>
-      </SectionMessage>
+      </Stack>
     );
   }
-  if (!data) return <Spinner label="Reading issue context" />;
+  if (!data) return <Text>Reading issue context…</Text>;
 
   return (
     <Stack space="space.200">
-      <Inline space="space.100" alignBlock="center">
-        <Heading as="h3">Readiness {data.score}/100</Heading>
+      <Text>
+        Readiness {data.score}/100{' '}
         <Lozenge appearance={verdictAppearance[data.verdict] ?? 'default'}>
           {data.verdict}
         </Lozenge>
-      </Inline>
+      </Text>
       <Text>
         {data.key} · {data.status}
         {data.priority ? ` · ${data.priority} priority` : ''}
         {data.assignee ? ` · Owner: ${data.assignee}` : ' · Unassigned'}
       </Text>
-
-      <SectionMessage appearance="information" title="Next best action">
-        <Text>{data.nextAction}</Text>
-      </SectionMessage>
+      <Text>Next best action: {data.nextAction}</Text>
 
       {data.signals.length > 0 && (
         <Stack space="space.100">
-          <Heading as="h4">Context gaps</Heading>
+          <Text>Context gaps</Text>
           {data.signals.map((signal) => (
-            <Inline key={signal.code} space="space.100" alignBlock="center">
-              <Lozenge appearance={signal.severity === 'high' ? 'removed' : 'moved'}>
-                {signal.severity}
-              </Lozenge>
-              <Text>
-                {signal.message} (−{signal.points})
-              </Text>
-            </Inline>
+            <Text key={signal.code}>
+              [{signal.severity}] {signal.message} (−{signal.points})
+            </Text>
           ))}
         </Stack>
       )}
 
       {data.coverage?.length > 0 && (
         <Stack space="space.100">
-          <Heading as="h4">Context coverage</Heading>
+          <Text>Context coverage</Text>
           {data.coverage.map((item) => (
             <Text key={item.label}>
               {item.ok ? '✓' : '✗'} {item.label}
@@ -81,7 +68,7 @@ const App = () => {
 
       {data.actionItems.length > 0 && (
         <Stack space="space.100">
-          <Heading as="h4">Action items found in comments</Heading>
+          <Text>Action items found in comments</Text>
           {data.actionItems.map((item, index) => (
             <Text key={`${item.text}-${index}`}>
               • {item.text}
