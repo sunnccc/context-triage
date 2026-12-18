@@ -29,7 +29,7 @@ is present, not only what is missing.
 
 ## How we built it
 
-- Atlassian Forge with a `jira:issuePanel` UI Kit module and a hosted
+- Atlassian Forge with a `jira:issuePanel` Custom UI module and a hosted
   resolver function.
 - The resolver reads the issue and its comments through the Jira REST API
   as the viewing user, requesting only the `read:jira-work` scope.
@@ -61,7 +61,7 @@ linking so "why" context sits next to "what" context.
 
 ## Built with
 
-Atlassian Forge, UI Kit (`@forge/react`), `@forge/api`, `@forge/resolver`,
+Atlassian Forge, Custom UI (`@forge/bridge`), `@forge/api`, `@forge/resolver`,
 Jira REST API, JavaScript, Node.js 24.
 
 ## Testing instructions
@@ -86,7 +86,7 @@ context gaps, and one next best action, right inside Jira.
 ## How the project meets the main technology requirement
 
 Context Triage is built entirely on Atlassian Forge: a `jira:issuePanel`
-UI Kit module (`@forge/react`) with a hosted resolver function
+Custom UI module (`@forge/bridge`) with a hosted resolver function
 (`@forge/resolver`) that reads the issue, linked issues, subtasks, and
 comments via the Jira REST API (`@forge/api`, as the viewing user,
 `read:jira-work` scope only). It integrates with Jira, in the Apps for

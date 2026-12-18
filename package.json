@@ -15,8 +15,12 @@
   "scripts": {
     "check": "node --check src/lib/triage.js && node --check src/resolvers/index.js && node --check src/index.js && node --test tests/*.test.js",
     "test": "node --test tests/*.test.js",
-    "demo": "node scripts/demo.mjs"
+    "demo": "node scripts/demo.mjs",
+    "build:custom": "esbuild src/custom/index.js --bundle --minify --outfile=static/build/main.js"
   },
   "type": "module",
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
 }

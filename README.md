@@ -27,7 +27,7 @@ Forge LLM charges.
 ## Layout
 
 - `manifest.yml` — Forge manifest: `jira:issuePanel` module + resolver function
-- `src/frontend/index.jsx` — UI Kit panel
+- `src/custom/index.js` — Custom UI panel (bundled to `static/build/` by esbuild)
 - `src/resolvers/index.js` — backend resolver; fetches issue + comments via `@forge/api`
 - `src/lib/triage.js` — pure scoring/extraction logic (no Forge imports)
 - `tests/triage.test.js` — unit tests for the pure logic

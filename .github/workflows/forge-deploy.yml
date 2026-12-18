@@ -28,6 +28,7 @@ jobs:
         run: |
           npm ci
           npm run check
+          npm run build:custom
       - name: Install Forge CLI (pinned major)
         run: npm install --global @forge/cli@16
       - name: Configure Forge CLI
